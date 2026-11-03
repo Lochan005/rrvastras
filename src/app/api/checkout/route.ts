@@ -77,7 +77,11 @@ export async function POST(request: Request) {
   }
 
   const settings = await getStoreSettings();
-  const shippingInPaise = calculateShipping(subtotalInPaise, settings);
+  const shippingInPaise = calculateShipping(
+    subtotalInPaise,
+    settings,
+    address.pincode
+  );
   const totalInPaise = subtotalInPaise + shippingInPaise;
   const orderNumber = generateOrderNumber();
 

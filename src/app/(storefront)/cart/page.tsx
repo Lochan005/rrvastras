@@ -114,10 +114,10 @@ export default function CartPage() {
                 <span>Total</span>
                 <span>{formatINR(subtotal)}</span>
               </div>
-              <div className="mt-space-sm flex justify-between font-body-sm text-body-sm text-on-surface-variant">
-                <span>Shipping</span>
-                <span>₹0</span>
-              </div>
+              <p className="mt-space-sm font-body-sm text-body-sm text-on-surface-variant">
+                Shipping is ₹150 on orders under ₹3,000 and free at ₹3,000 and above (final
+                amount depends on your delivery pincode at checkout).
+              </p>
               <p className="mt-1 font-body-sm text-body-sm text-on-surface-variant">
                 Inclusive of all taxes.
               </p>

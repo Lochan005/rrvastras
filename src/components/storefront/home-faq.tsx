@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "How is delivery charged?",
-    a: "Shipping is free on every order. Delivery is included in your checkout total — there is no separate shipping step. We arrange delivery after payment.",
+    a: "Orders of ₹3,000 and above ship free. Smaller orders include a flat ₹150 delivery charge in your checkout total. Selected local pincodes may qualify for free delivery on any order amount. We arrange delivery after payment.",
   },
   {
     q: "What payment methods do you accept?",

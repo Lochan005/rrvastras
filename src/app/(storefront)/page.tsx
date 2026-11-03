@@ -77,7 +77,7 @@ export default async function HomePage() {
                     Free Shipping
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    On every order
+                    On orders ₹3,000+
                   </span>
                 </div>
               </div>

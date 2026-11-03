@@ -161,7 +161,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface-variant">
                 <li className="flex gap-space-sm">
                   <span className="text-gold">✦</span>
-                  Free shipping on every order
+                  Free shipping on orders ₹3,000 and above
                 </li>
                 <li className="flex gap-space-sm">
                   <span className="text-gold">✦</span>

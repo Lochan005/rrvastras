@@ -55,7 +55,7 @@ export default async function ContactPage() {
           <h2 className="font-headline-sm text-headline-sm text-primary">Delivery across India</h2>
           <p className="mx-auto mt-space-sm max-w-form font-body-md text-body-md text-on-surface-variant">
             We deliver pan-India after your order is confirmed. Delivery is typically within 5–7 days.
-            Shipping is free on every order and is included in your checkout total.
+            Shipping is free on orders ₹3,000 and above; a flat ₹150 applies below that and is included in your checkout total.
           </p>
         </div>
       </div>

@@ -137,20 +137,23 @@ export default function CheckoutPage() {
   }, []);
 
   useEffect(() => {
-    if (items.length > 0) {
-      const subtotal = items.reduce(
-        (sum, i) => sum + i.priceInPaise * i.quantity,
-        0
-      );
-      fetch("/api/shipping/calculate", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subtotalInPaise: subtotal }),
-      })
-        .then((r) => r.json())
-        .then(setShipping);
+    if (items.length === 0) {
+      setShipping(null);
+      return;
     }
-  }, [items]);
+    const subtotal = items.reduce(
+      (sum, i) => sum + i.priceInPaise * i.quantity,
+      0
+    );
+    const pincode = addresses.find((a) => a.id === selectedAddressId)?.pincode;
+    fetch("/api/shipping/calculate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ subtotalInPaise: subtotal, pincode: pincode ?? undefined }),
+    })
+      .then((r) => r.json())
+      .then(setShipping);
+  }, [items, selectedAddressId, addresses]);
 
   async function handleAddAddress(e: React.FormEvent) {
     e.preventDefault();
