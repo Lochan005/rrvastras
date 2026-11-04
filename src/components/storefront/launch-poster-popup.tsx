@@ -18,6 +18,9 @@ export interface LaunchPosterPopupProps {
   enabled?: boolean;
 }
 
+/** Flip to true (or pass `enabled` on `<LaunchPosterPopup />`) for the next campaign. */
+export const LAUNCH_POSTER_POPUP_ENABLED = false;
+
 const DEFAULT_POSTER_SRC = "/promo/grand-launch-poster.jpg";
 const DEFAULT_CARPET_SRC = "/promo/magic-carpet.svg";
 const DEFAULT_STORAGE_KEY = "rrvastras.launch-poster";
@@ -93,7 +96,7 @@ export function LaunchPosterPopup({
   posterSrc = DEFAULT_POSTER_SRC,
   carpetSrc = DEFAULT_CARPET_SRC,
   posterAlt,
-  enabled = true,
+  enabled = LAUNCH_POSTER_POPUP_ENABLED,
 }: LaunchPosterPopupProps) {
   const [open, setOpen] = useState(false);
   const [Stage, setStage] = useState<ComponentType<LaunchPosterStageProps> | null>(

@@ -17,6 +17,7 @@ export default function StorefrontLayout({
       <main className="w-full flex-1 bg-surface">{children}</main>
       <Footer />
       <WhatsAppButton />
+      {/* Grand launch popup off — set LAUNCH_POSTER_POPUP_ENABLED or posterSrc when reusing. */}
       <LaunchPosterPopup />
       <Toaster />
     </div>
