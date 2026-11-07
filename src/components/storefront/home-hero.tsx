@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { StorefrontContainer } from "./ui/storefront-container";
 import { StorefrontLinkButton } from "./ui/storefront-button";
@@ -12,22 +11,17 @@ export function HomeHero() {
       <div className="relative grid min-h-0 w-full grid-cols-1 grid-rows-1">
         {/* Media layer */}
         <div className="relative col-start-1 row-start-1 aspect-[2/3] w-full md:aspect-auto md:min-h-[min(72vh,820px)]">
-          <Image
-            src={HERO_IMAGE_MOBILE}
-            alt="Woman in a maroon and gold Banarasi saree in a palace courtyard"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-top md:hidden"
-          />
-          <Image
-            src={HERO_IMAGE_DESKTOP}
-            alt="Woman in a maroon and gold Banarasi saree in a palace courtyard"
-            fill
-            priority
-            sizes="100vw"
-            className="hidden object-cover object-top md:block"
-          />
+          <picture>
+            <source media="(min-width: 768px)" srcSet={HERO_IMAGE_DESKTOP} />
+            {/* These are pre-sized local assets; picture prevents both versions downloading. */}
+            <img
+              src={HERO_IMAGE_MOBILE}
+              alt="Woman in a maroon and gold Banarasi saree in a palace courtyard"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         {/* Localized scrims */}

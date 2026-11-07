@@ -17,6 +17,7 @@ import {
 import { requireAuth } from "@/lib/session";
 import { prisma } from "@/lib/db";
 import { formatINR, cn } from "@/lib/utils";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 import { SignOutButton } from "@/components/account/sign-out-button";
 import {
   formatOrderDate,
@@ -99,6 +100,7 @@ export default async function AccountPage() {
                   alt=""
                   width={96}
                   height={96}
+                  unoptimized
                   className="h-20 w-20 rounded-full object-cover shadow-md md:h-24 md:w-24"
                 />
               ) : (
@@ -368,6 +370,7 @@ export default async function AccountPage() {
                                     src={thumb.url}
                                     alt={thumb.alt || item.productName}
                                     fill
+                                    unoptimized={shouldBypassImageOptimization(thumb.url)}
                                     className="object-cover"
                                     sizes="80px"
                                   />

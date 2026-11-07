@@ -21,6 +21,8 @@ import {
   PRODUCT_LIST_PRIORITIES,
   PRODUCT_LIST_PRIORITY_LABELS,
 } from "@/lib/product-list-priority";
+import { prepareProductImage } from "@/lib/prepare-product-image";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 import type { ProductListPriority } from "@prisma/client";
 
 type ProductWithImages = Product & { images: ProductImage[] };
@@ -78,17 +80,23 @@ export function ProductForm({ product }: ProductFormProps) {
 
     setUploading(true);
     try {
+      const uploadFile =
+        mediaType === "image" ? await prepareProductImage(file) : file;
       let url: string;
       try {
-        const blob = await upload(`products/${Date.now()}-${file.name}`, file, {
-          access: "public",
-          handleUploadUrl: "/api/admin/upload",
-        });
+        const blob = await upload(
+          `products/${Date.now()}-${uploadFile.name}`,
+          uploadFile,
+          {
+            access: "public",
+            handleUploadUrl: "/api/admin/upload",
+          }
+        );
         url = blob.url;
       } catch {
         // Keep local development usable when Vercel Blob is not configured.
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("file", uploadFile);
         formData.append("alt", alt);
         const res = await fetch("/api/admin/upload", {
           method: "POST",
@@ -348,6 +356,7 @@ export function ProductForm({ product }: ProductFormProps) {
                   src={media.url}
                   alt={media.alt}
                   fill
+                  unoptimized={shouldBypassImageOptimization(media.url)}
                   className="object-cover"
                 />
               )}

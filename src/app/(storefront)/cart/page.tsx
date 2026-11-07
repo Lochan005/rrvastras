@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/components/providers/cart-provider";
 import { formatINR } from "@/lib/utils";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 import { StorefrontContainer } from "@/components/storefront/ui/storefront-container";
 import { PageHeader } from "@/components/storefront/ui/page-header";
 import { StorefrontEmptyState, StorefrontSkeleton } from "@/components/storefront/ui/storefront-states";
@@ -67,6 +68,7 @@ export default function CartPage() {
                     alt={item.imageAlt}
                     fill
                     sizes="112px"
+                    unoptimized={shouldBypassImageOptimization(item.imageUrl)}
                     className="object-cover"
                   />
                 ) : (

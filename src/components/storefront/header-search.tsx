@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
 import type { ProductSearchResult } from "@/app/api/search/route";
 import { cn, formatINR } from "@/lib/utils";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 
 async function fetchResults(
   query: string,
@@ -197,6 +198,7 @@ export function HeaderSearch() {
                             alt=""
                             fill
                             sizes="44px"
+                            unoptimized={shouldBypassImageOptimization(item.imageUrl)}
                             className="object-cover"
                           />
                         )}

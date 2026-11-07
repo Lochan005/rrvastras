@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 
 interface ProductGalleryProps {
   images: {
@@ -43,32 +44,39 @@ export function ProductGallery({ images }: ProductGalleryProps) {
     <div className="space-y-4">
       <div className="relative overflow-hidden rounded-sm bg-accent" ref={emblaRef}>
         <div className="flex">
-          {images.map((img, i) => (
-            <div key={i} className="relative min-w-0 flex-[0_0_100%]">
-              <div className="relative aspect-[3/4]">
-                {img.mediaType === "video" ? (
-                  <video
-                    src={img.url}
-                    aria-label={img.alt}
-                    className="absolute inset-0 h-full w-full bg-black object-contain"
-                    controls
-                    muted
-                    playsInline
-                    preload="metadata"
-                  />
-                ) : (
-                  <Image
-                    src={img.url}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                    priority={i === 0}
-                  />
-                )}
+          {images.map((img, i) => {
+            const distance = Math.abs(i - selectedIndex);
+            const wrappedDistance = Math.min(distance, images.length - distance);
+            const shouldLoad = wrappedDistance <= 1;
+
+            return (
+              <div key={i} className="relative min-w-0 flex-[0_0_100%]">
+                <div className="relative aspect-[3/4]">
+                  {!shouldLoad ? null : img.mediaType === "video" ? (
+                    <video
+                      src={img.url}
+                      aria-label={img.alt}
+                      className="absolute inset-0 h-full w-full bg-black object-contain"
+                      controls
+                      muted
+                      playsInline
+                      preload={i === selectedIndex ? "metadata" : "none"}
+                    />
+                  ) : (
+                    <Image
+                      src={img.url}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      unoptimized={shouldBypassImageOptimization(img.url)}
+                      className="object-cover"
+                      priority={i === 0}
+                    />
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
         {images.length > 1 && (
           <>

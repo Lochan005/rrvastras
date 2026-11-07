@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Product, ProductImage } from "@prisma/client";
 import { cn } from "@/lib/utils";
 import { getDiscountPercent } from "@/lib/pricing";
+import { shouldBypassImageOptimization } from "@/lib/image-delivery";
 import { ProductPrice } from "./product-price";
 import { WishlistButton } from "./wishlist-button";
 
@@ -38,6 +39,7 @@ export function ProductCard({ product }: ProductCardProps) {
               alt={image.alt}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+              unoptimized={shouldBypassImageOptimization(image.url)}
               className={cn(
                 "object-cover transition-transform duration-500",
                 isOut ? "grayscale-[30%]" : "group-hover:scale-105"
