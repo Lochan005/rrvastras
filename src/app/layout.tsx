@@ -65,6 +65,12 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${cormorant.variable} ${plusJakarta.variable}`}
     >
+      <head>
+        <meta
+          name="google-site-verification"
+          content="h_-C46KwAS2Pv1bjk80eP5Vd-siLS9mQM0jqK06EjQs"
+        />
+      </head>
       <body className="min-h-screen bg-surface font-body-md text-body-md text-on-surface antialiased">
         <AuthProvider>
           <ToastProvider>
