@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Camera, Share2 } from "lucide-react";
 import { BrandMark } from "./brand-mark";
-import { ExchangeReturnPolicyDialog } from "./exchange-return-policy-dialog";
 import { TermsDialog } from "./terms-dialog";
 import { getStoreSettings } from "@/lib/store";
 import { getWhatsAppUrl } from "@/lib/utils";
@@ -86,10 +85,12 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
-                <ExchangeReturnPolicyDialog
-                  triggerLabel="Returns & Exchanges"
-                  triggerClassName="text-left text-surface-variant/80 no-underline transition-colors hover:text-tertiary-fixed"
-                />
+                <Link
+                  href="/returns-and-exchanges"
+                  className="transition-colors hover:text-tertiary-fixed"
+                >
+                  Returns &amp; Exchanges
+                </Link>
               </li>
             </ul>
           </div>

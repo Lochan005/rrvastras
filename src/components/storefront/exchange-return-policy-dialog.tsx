@@ -4,9 +4,9 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { ExchangeReturnPolicyContent } from "@/components/storefront/exchange-return-policy-content";
 import {
   EXCHANGE_RETURN_POLICY_INTRO,
-  EXCHANGE_RETURN_POLICY_SECTIONS,
   EXCHANGE_RETURN_POLICY_TITLE,
 } from "@/lib/exchange-return-policy";
 
@@ -46,29 +46,8 @@ export function ExchangeReturnPolicyDialog({
             </Dialog.Description>
           </div>
 
-          <div className="flex-1 space-y-5 overflow-y-auto px-5 py-4">
-            {EXCHANGE_RETURN_POLICY_SECTIONS.map((section) => (
-              <section key={section.heading}>
-                <h3 className="text-sm font-semibold tracking-wide text-foreground uppercase">
-                  {section.heading}
-                </h3>
-                {"intro" in section && section.intro ? (
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {section.intro}
-                  </p>
-                ) : null}
-                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-on-surface">
-                  {section.bullets.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                {"note" in section && section.note ? (
-                  <p className="mt-2 text-sm leading-relaxed text-muted">
-                    {section.note}
-                  </p>
-                ) : null}
-              </section>
-            ))}
+          <div className="flex-1 overflow-y-auto px-5 py-4">
+            <ExchangeReturnPolicyContent variant="dialog" />
           </div>
 
           <div className="border-t border-border px-5 py-4">
