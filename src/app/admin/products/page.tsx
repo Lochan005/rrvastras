@@ -31,11 +31,16 @@ export default async function AdminProductsPage({
 
   return (
     <div>
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Products</h1>
-        <Link href="/admin/products/new">
-          <Button>Add Product</Button>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button asChild variant="outline">
+            <a href="/products.xml?download=1">Download XML Feed</a>
+          </Button>
+          <Link href="/admin/products/new">
+            <Button>Add Product</Button>
+          </Link>
+        </div>
       </div>
 
       <form

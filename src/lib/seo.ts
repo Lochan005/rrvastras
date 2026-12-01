@@ -1,26 +1,33 @@
+import {
+  buildProductDescription,
+  toAbsoluteMediaUrl,
+} from "@/lib/google-merchant-feed";
 import { getSiteUrl } from "@/lib/utils";
 import type { Product, ProductImage } from "@prisma/client";
 
 type ProductWithImages = Product & { images: ProductImage[] };
 
 export function buildProductJsonLd(product: ProductWithImages) {
+  const baseUrl = getSiteUrl();
   const image = product.images.find((media) => media.mediaType !== "video");
+  const imageUrl = image ? toAbsoluteMediaUrl(image.url, baseUrl) : undefined;
   return {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
-    description: product.description,
-    image: image?.url,
-    sku: product.slug,
+    description: buildProductDescription(product),
+    ...(imageUrl ? { image: imageUrl } : {}),
+    sku: product.id,
     brand: {
       "@type": "Brand",
       name: "RR Vastras",
     },
     offers: {
       "@type": "Offer",
-      url: `${getSiteUrl()}/shop/${product.slug}`,
+      url: `${baseUrl}/shop/${encodeURIComponent(product.slug)}`,
       priceCurrency: "INR",
-      price: (product.priceInPaise / 100).toFixed(0),
+      price: (product.priceInPaise / 100).toFixed(2),
+      itemCondition: "https://schema.org/NewCondition",
       availability:
         product.stock > 0
           ? "https://schema.org/InStock"
